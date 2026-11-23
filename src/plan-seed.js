@@ -56,7 +56,21 @@ function seedPlans(d){ d.secDeleted=d.secDeleted||[];
         if(old.blocks&&old.blocks.length) lg.blocks=JSON.parse(JSON.stringify(old.blocks));
         sec.project.legacy=lg; sec.legacyKey=rep; at=i;
         d.sections.splice(i,1); if(d.secDeleted.indexOf(old.id)<0) d.secDeleted.push(old.id); } }
-    d.sections.splice(at,0,sec); }); }
+    d.sections.splice(at,0,sec); });
+  seedCases(d); }
+/* Кейсы: готовые этапы, которые один раз дописываются в уже существующее направление (поле cases в plans.json).
+   Нельзя класть их в stages самого направления: номера этапов там идут по порядку, и вставка в начало сдвинула бы их,
+   а вместе с ними - отметки Светы. Поэтому у кейса свои номера (<id>-s0, -s1...), а задачи наследуют их.
+   Что не трогаем: этап, который уже есть (Света могла править его), и всё, что в тумбстонах project.del (удалённое не возвращается).
+   first: этапы встают в начало списка, сам список остальных этапов не меняется.
+   Если направления ещё нет, ничего не делаем: после заведения направления кейс допишется при следующей загрузке. */
+function seedCases(d){ (PLANS.cases||[]).forEach(cs=>{
+  const sec=d.sections.find(s=>s.id===cs.into&&s.kind==="project"); if(!sec) return;
+  const p=ensureProject(sec.project), have={}; p.stages.forEach(st=>{ have[st.id]=1; });
+  const built=planSection({id:cs.id,name:cs.name||"",goal:"",stages:cs.stages}).project.stages;
+  const add=built.filter(st=>!have[st.id]&&p.del.indexOf(st.id)<0).map(st=>{ st.tasks=st.tasks.filter(t=>p.del.indexOf(t.id)<0); return st; });
+  if(!add.length) return;
+  p.stages=cs.first?add.concat(p.stages):p.stages.concat(add); sec.project=p; }); }
 /* Архив старых разделов «Дизайн и карьера» (career) и «Английский» (english).
    Их заменили направления «UX/UI Design» и «Английский», но старый раздел мог вернуться: устройство без данных заводило его заново
    с новым случайным номером, и тумбстон по номеру его не ловил. Теперь такой раздел никогда не становится вкладкой:
