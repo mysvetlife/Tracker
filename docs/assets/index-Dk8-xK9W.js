@@ -133,6 +133,7 @@ var IC_SET = {
 	home: "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-6h4v6\"/>",
 	calendar: "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2.5\"/><path d=\"M8 2.5v4M16 2.5v4M3 10h18\"/>",
 	calcheck: "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2.5\"/><path d=\"M8 2.5v4M16 2.5v4M3 10h18\"/><path d=\"m9 15.5 2 2 4-4\"/>",
+	clock: "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M12 6.5V12l3.5 2\"/>",
 	pencil: "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>",
 	inbox: "<path d=\"M22 12h-6l-2 3h-4l-2-3H2\"/><path d=\"M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z\"/>",
 	menu: "<path d=\"M4 6.5h16M4 12h16M4 17.5h16\"/>",
@@ -6652,6 +6653,493 @@ var plans_default = {
 					]
 				}
 			]
+		},
+		{
+			"id": "pj-fast",
+			"name": "Быстрые задачи",
+			"goal": "Короткие проекты на несколько дней. Сейчас: бренд-дизайн «Волны», подача формы до вечера 30.11.",
+			"source": ["Бренд Волны-план-для-треккера.md"],
+			"stages": [
+				{
+					"name": "Бренд-дизайн Волны · Рамка",
+					"tasks": [{
+						"name": "Правила проекта: прочитать перед каждым этапом",
+						"status": "n",
+						"start": "2026-11-28",
+						"end": "2026-11-28",
+						"hours": 0,
+						"note": "Главная идея: свобода — ценность команды «Волны». Показываем её, но без триггеров.\nСвобода через образ, а не через лозунг: волна, движение, лёгкость, «свои», утро, дом в новом городе.\nНе использовать: политические символы и флаги движений, Z и любые отсылки к войне, имена лиц, жёсткие антивластные надписи, провокационные цвета и сочетания.\nЗачем: у «Волны» уже был конфликт с платёжным сервисом Tribute из-за флагов и символов. Мерч не должен давать повод для отказа в платежах, площадке или рекламе, и его можно носить без объяснений.\nФлаги стран допускаются только как нейтральная метка места в духе названий каналов.\nПринято 28.11: одна общая система с лёгкими местными вариациями.\nДедлайн: вечер 30.11. Файлы проекта лежат в папке «Бренд Волны».",
+						"subs": [],
+						"links": [],
+						"theory": "",
+						"questions": [],
+						"source": "Бренд Волны-план-для-треккера.md, раздел Б"
+					}]
+				},
+				{
+					"name": "Бренд-дизайн Волны · Этап 0. Условия и сроки (сб)",
+					"tasks": [{
+						"name": "Открыть форму подачи и прочитать условия",
+						"status": "n",
+						"start": "2026-11-28",
+						"end": "2026-11-28",
+						"hours": 0,
+						"subs": [
+							"Форматы файлов, размеры, сколько работ можно подать",
+							"Дедлайн: вечер 30.11, часовой пояс (канал Сербии пишет «до 1 декабря»)",
+							"Договор: коммерческое использование, 20% автору, портфолио"
+						],
+						"links": [],
+						"theory": "",
+						"questions": [],
+						"source": "Бренд Волны-план-для-треккера.md"
+					}, {
+						"name": "Составить чек-лист подачи",
+						"status": "n",
+						"start": "2026-11-28",
+						"end": "2026-11-28",
+						"hours": 0,
+						"subs": [],
+						"links": [],
+						"theory": "",
+						"questions": [],
+						"source": "Бренд Волны-план-для-треккера.md"
+					}]
+				},
+				{
+					"name": "Бренд-дизайн Волны · Этап 1. Аналитика (сб)",
+					"tasks": [
+						{
+							"name": "Дозакрыть пробелы досье",
+							"status": "n",
+							"start": "2026-11-28",
+							"end": "2026-11-28",
+							"hours": 0,
+							"subs": [
+								"Открыть настоящие аватары и закрепы 8 каналов в Telegram",
+								"Сверить пересказанные данные (доска объявлений, опрос в Сербии)",
+								"Выяснить, чем кончился спор с Tribute"
+							],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Три портрета читателя: новоприбывший, давний релокант, местный или беларус",
+							"status": "n",
+							"start": "2026-11-28",
+							"end": "2026-11-28",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Словарь голоса: 10 фраз-образцов",
+							"status": "n",
+							"start": "2026-11-28",
+							"end": "2026-11-28",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Визуальный аудит эмигрантских медиа и их мерча",
+							"status": "n",
+							"start": "2026-11-28",
+							"end": "2026-11-28",
+							"hours": 0,
+							"subs": [
+								"Meduza, Холод, Republic, Paper Kartuli, Mapa, Lepta, ZIMA",
+								"Мерч независимых медиа и community-брендов",
+								"Доска референсов: что взять, чего избегать"
+							],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						}
+					]
+				},
+				{
+					"name": "Бренд-дизайн Волны · Этап 2. Платформа и ассоциации (сб)",
+					"tasks": [
+						{
+							"name": "Утвердить карту ассоциаций, добавить свои ветки",
+							"status": "n",
+							"start": "2026-11-28",
+							"end": "2026-11-28",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Выбрать 2–3 территории из A–E",
+							"status": "n",
+							"start": "2026-11-28",
+							"end": "2026-11-28",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Бренд-платформа на одну страницу",
+							"status": "n",
+							"start": "2026-11-28",
+							"end": "2026-11-28",
+							"hours": 0,
+							"subs": [
+								"Инсайт читателя",
+								"Идея",
+								"Голос",
+								"Обещание"
+							],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Фильтр «свобода без триггеров»: свести правила в чек-лист",
+							"status": "n",
+							"start": "2026-11-28",
+							"end": "2026-11-28",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Надписи и слоганы: 10 вариантов на русском и на языках стран",
+							"status": "n",
+							"start": "2026-11-28",
+							"end": "2026-11-28",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						}
+					]
+				},
+				{
+					"name": "Бренд-дизайн Волны · Этап 3. Эскизы (вс утро)",
+					"tasks": [
+						{
+							"name": "Быстрые эскизы по каждой территории (5–8 штук)",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Отсев по критериям",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": [
+								"Читается в миниатюре",
+								"Печатается на ткани и керамике",
+								"Носится без объяснений",
+								"Свобода без триггеров"
+							],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Выбрать 1–2 направления",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						}
+					]
+				},
+				{
+					"name": "Бренд-дизайн Волны · Этап 4. Система (вс день)",
+					"tasks": [
+						{
+							"name": "Основной знак или принт",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Цвет: палитра, версии для тёмного и светлого",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Шрифт",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": ["Лицензия", "Кириллица плюс диакритика (š, ž, ł, ć, ė, ā)"],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Локальные вариации для 8 каналов",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": [
+								"Литва, Латвия, Берлин, Варшава",
+								"Сербия, Черногория, Бишкек, Global",
+								"Проверить приветствия по словарю или у носителя"
+							],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Правила системы на одной странице: что меняется, что нет",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						}
+					]
+				},
+				{
+					"name": "Бренд-дизайн Волны · Этап 5. Применение (вс вечер)",
+					"tasks": [
+						{
+							"name": "Футболка и худи",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Кепка, авоська, кружка",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Мокапы для подачи",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Проверка миниатюры (аватар, превью в голосовании)",
+							"status": "n",
+							"start": "2026-11-29",
+							"end": "2026-11-29",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						}
+					]
+				},
+				{
+					"name": "Бренд-дизайн Волны · Этап 6. Проверки (пн утро)",
+					"tasks": [
+						{
+							"name": "Чувствительность по странам",
+							"status": "n",
+							"start": "2026-11-30",
+							"end": "2026-11-30",
+							"hours": 0,
+							"subs": [
+								"Флаги, символы, двусмысленные слова",
+								"Политические отсылки и жёсткие лозунги",
+								"Что могут счесть поводом отказать в платежах или площадке"
+							],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Печать: число цветов, зоны, контраст на ткани",
+							"status": "n",
+							"start": "2026-11-30",
+							"end": "2026-11-30",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Права: шрифты, референсы, ничего чужого",
+							"status": "n",
+							"start": "2026-11-30",
+							"end": "2026-11-30",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Критик: имитация голосования, локальные против общих",
+							"status": "n",
+							"start": "2026-11-30",
+							"end": "2026-11-30",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Правки по замечаниям",
+							"status": "n",
+							"start": "2026-11-30",
+							"end": "2026-11-30",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						}
+					]
+				},
+				{
+					"name": "Бренд-дизайн Волны · Этап 7. Подача (пн, с запасом)",
+					"tasks": [
+						{
+							"name": "Описание работы: идея, система, варианты",
+							"status": "n",
+							"start": "2026-11-30",
+							"end": "2026-11-30",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Подготовить файлы по требованиям формы",
+							"status": "n",
+							"start": "2026-11-30",
+							"end": "2026-11-30",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Согласие с условиями",
+							"status": "n",
+							"start": "2026-11-30",
+							"end": "2026-11-30",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Отправить форму не позже чем за 3 часа до дедлайна",
+							"status": "n",
+							"start": "2026-11-30",
+							"end": "2026-11-30",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						},
+						{
+							"name": "Сохранить копию отправленного в папку проекта",
+							"status": "n",
+							"start": "2026-11-30",
+							"end": "2026-11-30",
+							"hours": 0,
+							"subs": [],
+							"links": [],
+							"theory": "",
+							"questions": [],
+							"source": "Бренд Волны-план-для-треккера.md"
+						}
+					]
+				}
+			]
 		}
 	],
 	cases: [{
@@ -7238,6 +7726,11 @@ var PLAN_META = {
 		icon: "target",
 		replaces: "career",
 		ver: 2
+	},
+	"pj-fast": {
+		color: "var(--a-amber)",
+		icon: "clock",
+		replaces: ""
 	}
 };
 var PLAN_ST = {
@@ -7616,6 +8109,7 @@ var ART = {
 	narc: `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2ddd8"/><stop offset="1" stop-color="#d8b9b6"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><circle cx="165" cy="100" r="54" fill="#f9ebe6" opacity=".9"/><circle cx="232" cy="100" r="54" fill="#c99da0" opacity=".5"/><ellipse cx="336" cy="100" rx="27" ry="48" fill="#fbefea" opacity=".55" stroke="#fff3ee" stroke-width="5"/><path d="M322 74 Q330 66 340 68" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>`,
 	sport: `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5e9d6"/><stop offset="1" stop-color="#c0cba8"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><circle cx="302" cy="56" r="28" fill="#f6edcb"/><path d="M0 142 Q100 92 200 132 T400 112 V200 H0Z" fill="#aebd94"/><path d="M0 172 Q120 132 230 167 T400 152 V200 H0Z" fill="#8fa577"/><path d="M150 200 Q190 172 232 152 T302 124" stroke="#f4ebd7" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 13"/>`,
 	monday: `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7edcd"/><stop offset="1" stop-color="#e8d8a6"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><rect x="118" y="38" width="164" height="132" rx="13" fill="#fffaf0" stroke="#cdb26f" stroke-width="3"/><path d="M118 52 a13 13 0 0 1 13 -14 h138 a13 13 0 0 1 13 14 v18 h-164z" fill="#e2c978"/><g fill="#eadfc1"><rect x="136" y="86" width="22" height="18" rx="4"/><rect x="170" y="86" width="22" height="18" rx="4"/><rect x="204" y="86" width="22" height="18" rx="4"/><rect x="238" y="86" width="22" height="18" rx="4"/><rect x="136" y="114" width="22" height="18" rx="4"/><rect x="170" y="114" width="22" height="18" rx="4"/><rect x="238" y="114" width="22" height="18" rx="4"/></g><rect x="204" y="114" width="22" height="18" rx="4" fill="#b9c7a6"/><path d="M209 123 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+	fast: `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e6c8"/><stop offset="1" stop-color="#ecc994"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><circle cx="200" cy="100" r="62" fill="#fff8ea" stroke="#d9a45f" stroke-width="4"/><path d="M200 60 V100 L228 118" stroke="#8a6a52" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#e3b97c" stroke-width="5" stroke-linecap="round"><path d="M64 84 H110"/><path d="M48 106 H100"/><path d="M72 128 H116"/></g><circle cx="200" cy="100" r="5" fill="#8a6a52"/>`,
 	def: `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eee3e6"/><stop offset="1" stop-color="#d7c9c8"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><g fill="#c5b3a0" opacity=".7"><ellipse cx="170" cy="110" rx="26" ry="54" transform="rotate(-25 170 110)"/><ellipse cx="230" cy="110" rx="26" ry="54" transform="rotate(25 230 110)"/><ellipse cx="200" cy="96" rx="24" ry="58"/></g><circle cx="320" cy="50" r="22" fill="#f4e8d3"/>`
 };
 function artURL(kind) {
@@ -7627,6 +8121,7 @@ function secArtKind(s) {
 	if (s.kind === "sport" || /спорт/.test(n)) return "sport";
 	if (s.kind === "english" || /англ/.test(n)) return "english";
 	if (/нарцисс/.test(n)) return "narc";
+	if (/быстр/.test(n)) return "fast";
 	if (/понедельн/.test(n) || s.legacyKey === "course") return "monday";
 	if (/(^|[^а-яё])ии([^а-яё]|$)|нейро/.test(n)) return "ai";
 	if (/ux|ui|дизайн/.test(n)) return "ux";
@@ -7641,6 +8136,7 @@ var ART_ICON = {
 	narc: "brain",
 	sport: "dumbbell",
 	monday: "calcheck",
+	fast: "clock",
 	def: "star"
 };
 function secIcon$1(s) {
