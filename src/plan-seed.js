@@ -67,7 +67,17 @@ function seedPlans(d){ d.secDeleted=d.secDeleted||[];
 function seedPatches(d){ d.patchDone=d.patchDone||{};
   (PATCHES||[]).forEach(pt=>{ if(d.patchDone[pt.id]) return;
     const sec=d.sections.find(s=>s.id===pt.into&&s.kind==="project"); if(!sec) return;
-    const p=ensureProject(sec.project); let task=null;
+    const p=ensureProject(sec.project);
+    if(pt.add){ /* новая задача в существующем этапе: id фиксированный, удалённую или уже имеющуюся не трогаем */
+      const ad=pt.add, st=p.stages.find(x=>x.name.indexOf(ad.stage)>=0); if(!st) return; d.patchDone[pt.id]=1;
+      if(p.del.indexOf(ad.id)>=0||p.stages.some(x=>x.tasks.some(t=>t.id===ad.id))) return;
+      const nt=ensureTask({id:ad.id,name:ad.name,status:"n",start:ad.start||"",end:ad.end||"",hours:0}), cp2=a=>JSON.parse(JSON.stringify(a||[]));
+      nt.subs=(ad.subs||[]).map((n,i)=>({id:ad.id+"-u"+i,name:n,done:false,type:""}));
+      nt.blocks.notes=cp2(ad.notes).map(b=>Object.assign(b,{id:ad.id+"-"+b.id})); nt.blocks.practice=cp2(ad.practice).map(b=>Object.assign(b,{id:ad.id+"-"+b.id}));
+      const at=st.tasks.findIndex(t=>t.name===ad.after); st.tasks.splice(at>=0?at+1:st.tasks.length,0,nt);
+      d._m=d._m||{}; d._m["pj:"+ad.id]=pt.ts; d._m["pb:"+ad.id+".notes"]=pt.ts; d._m["pb:"+ad.id+".practice"]=pt.ts;
+      sec.project=p; return; }
+    let task=null;
     p.stages.forEach(st=>st.tasks.forEach(t=>{ if(!task&&t.name===pt.task) task=t; }));
     if(!task||p.del.indexOf(task.id)>=0){ d.patchDone[pt.id]=1; return; }
     d.patchDone[pt.id]=1;
