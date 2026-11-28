@@ -8,6 +8,7 @@
    Старые разделы «Английский» (kind:"english") и «Дизайн и карьера» (kind:"career") заменяются новыми направлениями;
    их данные не теряются: полная копия лежит в project.legacy (как у «Понедельника»). */
 import PLANS from "./plans.json";
+import PATCHES from "./patches.json";
 
 /* оформление направлений (цвет, значок) и какой старый раздел заменяет направление */
 /* ver: версия плана направления. Раздел, заведённый по более старой версии, обновляется один раз (upgradePlan);
@@ -58,7 +59,24 @@ function seedPlans(d){ d.secDeleted=d.secDeleted||[];
         sec.project.legacy=lg; sec.legacyKey=rep; at=i;
         d.sections.splice(i,1); if(d.secDeleted.indexOf(old.id)<0) d.secDeleted.push(old.id); } }
     d.sections.splice(at,0,sec); });
-  seedCases(d); }
+  seedCases(d); seedPatches(d); }
+/* Дописки к задачам уже заведённых направлений (patches.json): статус «выполнено» и текст в «Заметки» и «Практику».
+   Один раз на устройство (d.patchDone[id]); трогаем только задачу, которую Света ещё не меняла (статус «n», заметки и практика пусты),
+   удалённую (тумбстон) не возвращаем. Метки синхронизации ставятся с фиксированным временем ts (не Date.now()): правка Светы после этого
+   всегда свежее, и устройство, дописавшее позже, не затрёт её заметку при слиянии. */
+function seedPatches(d){ d.patchDone=d.patchDone||{};
+  (PATCHES||[]).forEach(pt=>{ if(d.patchDone[pt.id]) return;
+    const sec=d.sections.find(s=>s.id===pt.into&&s.kind==="project"); if(!sec) return;
+    const p=ensureProject(sec.project); let task=null;
+    p.stages.forEach(st=>st.tasks.forEach(t=>{ if(!task&&t.name===pt.task) task=t; }));
+    if(!task||p.del.indexOf(task.id)>=0){ d.patchDone[pt.id]=1; return; }
+    d.patchDone[pt.id]=1;
+    if(task.status!=="n"||pjBlkCount(task.blocks.notes)||pjBlkCount(task.blocks.practice)) return;
+    const cp=a=>JSON.parse(JSON.stringify(a||[]));
+    if(pt.status){ task.status=pt.status; task.doneOn=pt.status==="d"?(pt.doneOn||""):""; }
+    task.blocks.notes=cp(pt.notes).map(b=>Object.assign(b,{id:task.id+"-"+b.id})); task.blocks.practice=cp(pt.practice).map(b=>Object.assign(b,{id:task.id+"-"+b.id}));
+    d._m=d._m||{}; d._m["pj:"+task.id]=pt.ts; d._m["pb:"+task.id+".notes"]=pt.ts; d._m["pb:"+task.id+".practice"]=pt.ts;
+    sec.project=p; }); }
 /* Кейсы: готовые этапы, которые один раз дописываются в уже существующее направление (поле cases в plans.json).
    Нельзя класть их в stages самого направления: номера этапов там идут по порядку, и вставка в начало сдвинула бы их,
    а вместе с ними - отметки Светы. Поэтому у кейса свои номера (<id>-s0, -s1...), а задачи наследуют их.
